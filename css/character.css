@@ -1,0 +1,337 @@
+/* === Character Creator === */
+.character-creator {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    background: white;
+    border-radius: var(--radius);
+    padding: 30px;
+    box-shadow: var(--shadow);
+    margin-bottom: 30px;
+}
+
+.character-preview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(180deg, #e8f4f8 0%, #f0f8ff 100%);
+    border-radius: var(--radius);
+    padding: 20px;
+    min-height: 300px;
+}
+
+.character-avatar {
+    position: relative;
+    width: 120px;
+    height: 220px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Hair */
+.char-hair {
+    width: 60px;
+    height: 30px;
+    background: #2c2c2c;
+    border-radius: 30px 30px 0 0;
+    position: relative;
+    z-index: 2;
+    transition: all 0.3s ease;
+}
+
+.char-hair.short {
+    height: 25px;
+    border-radius: 30px 30px 5px 5px;
+}
+
+.char-hair.long {
+    height: 45px;
+    border-radius: 30px 30px 10px 10px;
+    width: 65px;
+}
+
+.char-hair.long::after {
+    content: '';
+    position: absolute;
+    bottom: -20px;
+    left: 5px;
+    width: 20px;
+    height: 25px;
+    background: inherit;
+    border-radius: 0 0 5px 10px;
+}
+
+.char-hair.long::before {
+    content: '';
+    position: absolute;
+    bottom: -20px;
+    right: 5px;
+    width: 20px;
+    height: 25px;
+    background: inherit;
+    border-radius: 0 0 10px 5px;
+}
+
+.char-hair.curly {
+    height: 35px;
+    border-radius: 50%;
+    width: 70px;
+}
+
+.char-hair.curly::after {
+    content: '';
+    position: absolute;
+    top: 10px;
+    left: -5px;
+    width: 15px;
+    height: 15px;
+    background: inherit;
+    border-radius: 50%;
+}
+
+.char-hair.curly::before {
+    content: '';
+    position: absolute;
+    top: 10px;
+    right: -5px;
+    width: 15px;
+    height: 15px;
+    background: inherit;
+    border-radius: 50%;
+}
+
+.char-hair.spiky {
+    height: 35px;
+    clip-path: polygon(10% 100%, 0% 50%, 20% 0%, 35% 60%, 50% 0%, 65% 60%, 80% 0%, 100% 50%, 90% 100%);
+    width: 70px;
+}
+
+.char-hair.ponytail {
+    height: 30px;
+    border-radius: 30px 30px 5px 5px;
+    width: 60px;
+}
+
+.char-hair.ponytail::after {
+    content: '';
+    position: absolute;
+    top: 15px;
+    right: -8px;
+    width: 12px;
+    height: 40px;
+    background: inherit;
+    border-radius: 0 10px 10px 0;
+}
+
+/* Face */
+.char-face {
+    width: 55px;
+    height: 55px;
+    background: #FFDAB9;
+    border-radius: 50%;
+    position: relative;
+    margin-top: -10px;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.char-eyes {
+    display: flex;
+    gap: 12px;
+    margin-top: -5px;
+}
+
+.char-eyes::before,
+.char-eyes::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: #333;
+    border-radius: 50%;
+}
+
+.char-mouth {
+    width: 15px;
+    height: 8px;
+    border-bottom: 3px solid #e74c3c;
+    border-radius: 0 0 50% 50%;
+    margin-top: 5px;
+}
+
+/* Body */
+.char-body {
+    width: 50px;
+    height: 60px;
+    background: #FF6B6B;
+    border-radius: 10px 10px 5px 5px;
+    margin-top: 5px;
+    transition: background 0.3s ease;
+    position: relative;
+}
+
+.char-body::before {
+    content: '';
+    position: absolute;
+    top: 10px;
+    left: -12px;
+    width: 12px;
+    height: 40px;
+    background: inherit;
+    border-radius: 10px 0 0 10px;
+}
+
+.char-body::after {
+    content: '';
+    position: absolute;
+    top: 10px;
+    right: -12px;
+    width: 12px;
+    height: 40px;
+    background: inherit;
+    border-radius: 0 10px 10px 0;
+}
+
+/* Legs */
+.char-legs {
+    display: flex;
+    gap: 6px;
+    margin-top: 3px;
+    transition: all 0.3s ease;
+}
+
+.char-legs::before,
+.char-legs::after {
+    content: '';
+    width: 18px;
+    height: 45px;
+    background: #2C3E50;
+    border-radius: 5px;
+}
+
+/* Shoes */
+.char-shoes {
+    display: flex;
+    gap: 8px;
+    margin-top: 2px;
+    transition: all 0.3s ease;
+}
+
+.char-shoes::before,
+.char-shoes::after {
+    content: '';
+    width: 22px;
+    height: 12px;
+    background: #2c2c2c;
+    border-radius: 5px 5px 8px 8px;
+}
+
+/* Customization Panel */
+.customization-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-height: 400px;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+.custom-section {
+    text-align: left;
+}
+
+.custom-section label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--dark);
+    font-size: 0.9rem;
+}
+
+.option-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.opt-btn {
+    padding: 6px 14px;
+    border: 2px solid #eee;
+    border-radius: 20px;
+    background: white;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Nunito', sans-serif;
+}
+
+.opt-btn:hover {
+    border-color: var(--primary);
+}
+
+.opt-btn.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+.color-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.color-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 3px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.color-btn:hover {
+    transform: scale(1.2);
+}
+
+.color-btn.active {
+    border-color: var(--dark);
+    transform: scale(1.15);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+#player-name {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #eee;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-family: 'Nunito', sans-serif;
+    transition: border-color 0.3s;
+}
+
+#player-name:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .character-creator {
+        grid-template-columns: 1fr;
+        padding: 20px;
+    }
+    
+    .character-preview {
+        min-height: 200px;
+    }
+    
+    .customization-panel {
+        max-height: none;
+    }
+}
